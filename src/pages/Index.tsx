@@ -9,6 +9,8 @@ import { PriceChart } from "@/components/dashboard/PriceChart";
 import { TopGainersLosers } from "@/components/dashboard/TopGainersLosers";
 import { FearGreedIndex } from "@/components/dashboard/FearGreedIndex";
 import { StatusBar } from "@/components/dashboard/StatusBar";
+import { DemoBanner } from "@/demo/DemoBanner";
+import { IS_DEMO } from "@/demo/mockMarket";
 
 const Index = () => {
   const { coins, globalData, loading, lastUpdated, error } = useCryptoData();
@@ -30,6 +32,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      {IS_DEMO && <DemoBanner />}
       <Navbar />
       <LiveTicker coins={coins} />
 
@@ -55,7 +58,9 @@ const Index = () => {
 
       <footer className="border-t border-border py-6 text-center">
         <p className="font-mono text-xs text-muted-foreground">
-          CryptoDash © {new Date().getFullYear()} • Dados fornecidos por CoinGecko
+          {IS_DEMO
+            ? "CryptoDash · demonstração de portfólio • Todas as cotações são fictícias, geradas no navegador"
+            : `CryptoDash © ${new Date().getFullYear()} • Dados fornecidos por CoinGecko`}
         </p>
       </footer>
     </div>

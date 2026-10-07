@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { IS_DEMO, getMockFearGreed } from "@/demo/mockMarket";
 
 interface FearGreedResponse {
   data: Array<{
@@ -21,6 +22,12 @@ export function FearGreedIndex() {
 
   useEffect(() => {
     const fetchFearGreed = async () => {
+      if (IS_DEMO) {
+        const mock = getMockFearGreed();
+        setValue(mock.value);
+        setLabel(mock.label);
+        return;
+      }
       try {
         const res = await fetch("https://api.alternative.me/fng/?limit=1");
         const data: FearGreedResponse = await res.json();

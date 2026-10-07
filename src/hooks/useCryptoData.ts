@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import type { CoinData, GlobalData, ChartDataPoint } from "@/types/crypto";
+import { IS_DEMO, getMockChart, getMockCoins, getMockGlobal } from "@/demo/mockMarket";
 
 const COINGECKO_BASE = "https://api.coingecko.com/api/v3";
-const REFRESH_INTERVAL = 30000;
+// Na demo o mercado é simulado localmente, então dá para atualizar mais vezes.
+export const REFRESH_INTERVAL = IS_DEMO ? 5000 : 30000;
 
 export function useCryptoData() {
   const [coins, setCoins] = useState<CoinData[]>([]);
@@ -13,6 +15,15 @@ export function useCryptoData() {
   const intervalRef = useRef<ReturnType<typeof setInterval>>();
 
   const fetchData = useCallback(async () => {
+    if (IS_DEMO) {
+      const mockCoins = getMockCoins();
+      setCoins(mockCoins);
+      setGlobalData(getMockGlobal(mockCoins));
+      setLastUpdated(new Date());
+      setError(null);
+      setLoading(false);
+      return;
+    }
     try {
       const [coinsRes, globalRes] = await Promise.all([
         fetch(
@@ -60,6 +71,11 @@ export function useCoinChart(coinId: string, days: string) {
     setLoading(true);
 
     const fetchChart = async () => {
+      if (IS_DEMO) {
+        setChartData(getMockChart(coinId, days));
+        setLoading(false);
+        return;
+      }
       try {
         const res = await fetch(
           `${COINGECKO_BASE}/coins/${coinId}/market_chart?vs_currency=usd&days=${days}`

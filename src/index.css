@@ -126,3 +126,31 @@
 .animate-pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
 }
+
+/* Modo demonstração (VITE_DEMO=1): paleta do portfólio. Ganho e perda continuam verde e vermelho. */
+@layer base {
+  .demo {
+    --background: 222 49% 8%;
+    --card: 221 42% 13%;
+    --popover: 221 42% 13%;
+    --primary: 25 100% 55%;
+    --primary-foreground: 222 49% 8%;
+    --accent: 188 86% 53%;
+    --accent-foreground: 222 49% 8%;
+    --ring: 25 100% 55%;
+  }
+}
+
+@layer components {
+  .demo-banner {
+    background: #c2410c;
+    color: #ffffff;
+  }
+  .demo-tag {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .demo .glow-green {
+    text-shadow: 0 0 10px hsl(25 100% 55% / 0.45), 0 0 30px hsl(25 100% 55% / 0.15);
+  }
+}

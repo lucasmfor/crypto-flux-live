@@ -1,7 +1,7 @@
 import type { CoinData } from "@/types/crypto";
 import { formatCurrency, formatPercentage } from "@/hooks/useCryptoData";
 import { TrendingUp, TrendingDown } from "lucide-react";
-import { Area, AreaChart, ResponsiveContainer } from "recharts";
+import { Area, AreaChart, ResponsiveContainer, YAxis } from "recharts";
 
 interface Props {
   coin: CoinData;
@@ -42,6 +42,7 @@ export function HeroBanner({ coin }: Props) {
                   <stop offset="100%" stopColor={isPositive ? "hsl(160,100%,45%)" : "hsl(0,85%,55%)"} stopOpacity={0} />
                 </linearGradient>
               </defs>
+              <YAxis hide domain={["dataMin", "dataMax"]} />
               <Area
                 type="monotone"
                 dataKey="price"

@@ -1,6 +1,6 @@
 import type { CoinData } from "@/types/crypto";
 import { formatCurrency, formatPercentage } from "@/hooks/useCryptoData";
-import { Area, AreaChart, ResponsiveContainer } from "recharts";
+import { Area, AreaChart, ResponsiveContainer, YAxis } from "recharts";
 
 interface Props {
   coins: CoinData[];
@@ -55,6 +55,7 @@ export function MarketCards({ coins, onSelectCoin, selectedCoinId }: Props) {
                             <stop offset="100%" stopColor={isPositive ? "hsl(160,100%,45%)" : "hsl(0,85%,55%)"} stopOpacity={0} />
                           </linearGradient>
                         </defs>
+                        <YAxis hide domain={["dataMin", "dataMax"]} />
                         <Area type="monotone" dataKey="price" stroke={isPositive ? "hsl(160,100%,45%)" : "hsl(0,85%,55%)"} strokeWidth={1.5} fill={`url(#spark-${coin.id})`} />
                       </AreaChart>
                     </ResponsiveContainer>

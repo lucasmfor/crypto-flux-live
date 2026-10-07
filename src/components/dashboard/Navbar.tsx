@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Activity } from "lucide-react";
+import { IS_DEMO } from "@/demo/mockMarket";
 
 export function Navbar() {
   const [time, setTime] = useState(new Date());
@@ -18,6 +19,11 @@ export function Navbar() {
             <span className="text-primary glow-green">Crypto</span>
             <span className="text-foreground">Dash</span>
           </span>
+          {IS_DEMO && (
+            <span className="demo-tag ml-2 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-extrabold tracking-wider">
+              DADOS FICTÍCIOS
+            </span>
+          )}
         </div>
         <div className="font-mono text-sm text-muted-foreground">
           {time.toLocaleDateString("pt-BR", {
