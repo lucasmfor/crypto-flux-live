@@ -1,0 +1,6 @@
+{
+  // Demo de portfólio publicada como Worker de arquivos estáticos (Cloudflare Workers Builds).
+  "name": "crypto-flux-demo",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}
